@@ -18,12 +18,78 @@
         body {
             margin: 0;
             padding: 0;
+            color: var(--light);
+        }
+        a {
+            text-decoration: none;
+            color: var(--light);
+        }
+        #wrapper {
+            max-width: 360px;
+            margin: 0 auto;
+            background-color: var(--accent);
+        }
+        .sticky {
+            position: sticky;
+            top: 0;
+        }
+        .main-header {
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--dark);
+            padding: 15px;
+        }
+        .hero {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .hero h1 {
+            max-width: 250px;
+        }
+        .hero-box {
+            background-color: var(--dark);
+        }
+        .feature-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .feature-box {
+            max-width: 250px;
+            align-items: center;
+        }
+        .deco-circle {
+            background-color: var(--light);
+            width: 50px;
+            height: 50px;
+            border-radius: 100px;
+        }
+        .helpme {
+            background-color: var(--dark);
+            padding: 20px;
+        }
+        .button {
+            background-color: var(--light);
+            color: var(--dark);
+            border: none;
+            border-radius: 15px;
+            padding: 15px;
+            width: 120px;
+            cursor: pointer;
+        }
+        .center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <div class="#wrapper">
-    <section>
+    <div id="wrapper">
+    <section class="sticky">
         <header class="main-header">
            <a href="#">Logo</a>
         <nav class="navigation">
@@ -34,6 +100,103 @@
             <a href="#">Link 5</a>
         </nav>
         </header>
+    </section>
+    <div class="hero">
+        <section>
+            <div>
+                <h1>Design Website Template</h1>
+                <a href="#">More info</a>
+            </div>
+            <div>
+                <p>Lorem, ipsum dolor sit amet consectetur
+                    adipisicing elit. Temporibus, hic minus!
+                </p>
+            </div>
+        </section>
+        <section class="hero-box">
+            <p>
+                Lorem ipsum dolor sit amet consectetur,
+                adipisicing elit. Provident, esse vitae.
+            </p>
+        </section>
+    </div>
+    <section class="feature-content">
+        <h2>
+            Big header! Lorem ipsum dolor sit, amet
+            consectetur adipisicing elit.
+        </h2>
+        <div class="deco-circle"></div>
+        <div class="feature-box">
+            <h3>Feature 1</h3>
+            <p>
+                Lorem ipsum dolor, sit amet consectetur
+                adipisicing elit. Nam iste dolores eius
+                maxime repudiandae sit?
+            </p>
+        </div>
+        <div class="deco-circle"></div>
+        <div class="feature-box">
+            <h3>Feature 2</h3>
+            <p>
+                Lorem ipsum dolor, sit amet consectetur
+                adipisicing elit. Nam iste dolores eius
+                maxime repudiandae sit?
+            </p>
+        </div>
+        <div class="deco-circle"></div>
+        <div class="feature-box">
+            <h3>Feature 3</h3>
+            <p>
+                Lorem ipsum dolor, sit amet consectetur
+                adipisicing elit. Nam iste dolores eius
+                maxime repudiandae sit?
+            </p>
+        </div>
+    </section>
+    <section class="helpme">
+        <div>
+            <img src="#">
+        </div>
+        <div>
+            <h2 class="eyebrow">Lorem ipsum dolor sit amet.</h2>
+            <h3>Lorem ipsum dolor sit amet consectetur,
+                adipisicing elit. Minima, sed?</h3>
+            <p>
+                I honestly prefer designing for desktop first.
+                I hope I don't need to rewrite my ENTIRE FREAKING
+                CODE because of this. I'd honestly kill myself :&#41
+            </p>
+            <button class="button" href="#">Button</button>
+        </div>
+    </section>
+    <section class="center">
+        <div>
+            <h2>Lorem Ipsum is Best Suited to Keeping Templates</h2>
+        </div>
+        <div class="feature-box">
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Temporibus vero illo ex, illum corrupti fugiat pariatur
+                eveniet laborum, enim et ducimus adipisci, voluptate
+                ullam soluta dolor ad dicta dolorem! Porro!
+            </p>
+        </div>
+        <div class="feature-box">
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Temporibus vero illo ex, illum corrupti fugiat pariatur
+                eveniet laborum, enim et ducimus adipisci, voluptate
+                ullam soluta dolor ad dicta dolorem! Porro!
+            </p>
+        </div>
+        <div class="feature-box">
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Temporibus vero illo ex, illum corrupti fugiat pariatur
+                eveniet laborum, enim et ducimus adipisci, voluptate
+                ullam soluta dolor ad dicta dolorem! Porro!
+            </p>
+        </div>
     </section>
     </div>
 </body>
