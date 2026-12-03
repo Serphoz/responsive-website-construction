@@ -5,12 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Title</title>
     <style>
-        /* root selectors */
         :root {
             /* colors */
-            --dark: #171617;
-            --light: #ded9e0;
-            --accent: #6c696c;
+            --black: #080000;
+            --black-transluscent: rgba(8, 0, 0, 0.75);
+            --crimson-dark: #200B0B;
+            --crimson: #2F0000;
+            --maroon-dark: #490000;
+            --maroon: #650000;
+            --red: #f80d0d;
+            --light: #f3efed;
+            --grey: #c4bfbf;
+            --charcoal: #575656;
         }
         * {
             box-sizing: border-box;
@@ -18,201 +24,239 @@
         body {
             margin: 0;
             padding: 0;
-            color: var(--light);
-            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-        }
-        a {
-            text-decoration: none;
-            color: var(--light);
-        }
-        h2 {
-            font-size: 32px;
-        }
-        h3 {
-            font-size: 28px;
-        }
-        #wrapper {
-            max-width: 360px;
-            margin: 0 auto;
-            background-color: var(--accent);
         }
         .sticky {
             position: sticky;
             top: 0;
         }
-        .main-header {
+        .navbar {
             display: flex;
-            justify-content: space-around;
-            background-color: var(--dark);
-            padding: 15px;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--black);
+            color: var(--light);
         }
-        .hero {
+        .brand-title {
+            font-size: 1.5rem;
+            margin: .5rem;
+        }
+        .navbar-links ul {
+            margin: 0;
+            padding: 0;
             display: flex;
+        }
+        .navbar-links li {
+            list-style: none;
+        }
+        .navbar-links li a {
+            text-decoration: none;
+            color: var(--light);
+            padding: 1rem;
+            display: block;
+        }
+        .navbar-links li:hover {
+            background-color: var(--maroon-dark);
+        }
+        .toggle-button {
+            position: absolute;
+            top: .75rem;
+            right: 1rem;
+            display: none;
             flex-direction: column;
-            padding: 20px;
+            justify-content: space-between;
+            width: 31px;
+            height: 21px;
         }
-        .hero h1 {
-            max-width: 250px;
+        .toggle-button .bar {
+            height: 3px;
+            width: 100%;
+            background-color: var(--light);
+            border-radius: 10px;
         }
-        .hero-box {
-            background-color: var(--dark);
+        #wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
         }
-        .feature-content {
+        .hero-container,
+        .container {
+            background-color: var(--grey);
+            padding: 1rem;
+        }
+        .dark-container {
+            background-color: var(--charcoal);
+            padding: 1rem;
+        }
+        .hero-section {
+            background-color: var(--black-transluscent);
+            padding: 1rem;
+            color: var(--light);
+            margin-top: .7rem;
+            border-radius: 35px;
+        }
+        .feature {
+            background-color: var(--charcoal);
+            padding: 1rem;
             display: flex;
             flex-direction: column;
             align-items: center;
+        }
+        .feature-card {
+            max-width: 350px;
             text-align: center;
-        }
-        .feature-box {
-            max-width: 250px;
-            align-items: center;
-        }
-        .feature-box h3 {
-            font-size: 24px;
-        }
-        .deco-circle {
-            background-color: var(--light);
-            width: 50px;
-            height: 50px;
-            border-radius: 100px;
-        }
-        .helpme {
-            background-color: var(--dark);
-            padding: 20px;
-        }
-        .button {
-            background-color: var(--light);
-            color: var(--dark);
-            border: none;
-            border-radius: 15px;
-            padding: 15px;
-            width: 120px;
-            cursor: pointer;
-            font-weight: bold;
+
         }
         .eyebrow {
             font-size: 15px;
-            font-weight: normal;
         }
-        .center {
+        .row-layout {
             display: flex;
+            padding: 1rem;
             flex-direction: column;
-            align-items: center;
-            text-align: center;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+        button {
+            background-color: var(--charcoal);
+            color: var(--light);
+            padding: .7rem;
+            width: 150px;
+            border: none;
+            border-radius: 15px;
+        }
+        button:hover {
+            cursor: pointer;
+        }
+
+        /* =====================
+            MEDIA QUERIES
+        ===================== */
+
+        @media (max-width: 600px) {
+            .toggle-button {
+                display: flex;
+            }
+            .navbar-links {
+                display: none;
+                width: 100%;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .navbar-links ul {
+                width: 100%;
+                flex-direction: column;
+            }
+            .navbar-links li {
+                text-align: center;
+            }
+            .navbar-links li a {
+                padding: .5rem 1rem;
+            }
+            .navbar-links.active {
+                display: flex;
+            }
         }
     </style>
+    <script>
+        const toggleButton = document.getElementsByClassName('toggle-button')[0]
+        const navbarLinks = document.getElementsByClassName('navbar-links')[0]
+
+        toggleButton.addEventListener('click', () => {
+        navbarLinks.classList.toggle('active')
+        })
+    </script>
 </head>
 <body>
     <div id="wrapper">
-    <section class="sticky">
-        <header class="main-header">
-           <a href="#">Logo</a>
-        <nav class="navigation">
-            <a href="#">Link 1</a>
-            <a href="#">Link 2</a>
-            <a href="#">Link 3</a>
-            <a href="#">Link 4</a>
-            <a href="#">Link 5</a>
-        </nav>
-        </header>
-    </section>
-    <div class="hero">
-        <section>
-            <div>
-                <h1>Design Website Template</h1>
-                <a href="#">More info</a>
-            </div>
-            <div>
-                <p>Lorem, ipsum dolor sit amet consectetur
-                    adipisicing elit. Temporibus, hic minus!
-                </p>
-            </div>
-        </section>
-        <section class="hero-box">
-            <p>
-                Lorem ipsum dolor sit amet consectetur,
-                adipisicing elit. Provident, esse vitae.
-            </p>
+    <header class="sticky">
+        <nav class="navbar sticky">
+        <div class="brand-title">LOGO</div>
+        <a href="#" class="toggle-button">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </a>
+        <div class="navbar-links">
+            <ul>
+                <li><a href=#>Home</a></li>
+                <li><a href=#>About</a></li>
+                <li><a href=#>Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    </header>
+    <div class="hero-container">
+        <h1>Heading 1</h1>
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Vitae
+            vero adipisci in suscipit ea sequi dicta? Molestiae, consectetur
+            esse debitis a vero dignissimos quo temporibus. Corrupti ipsum
+            facere ut asperiores!</p>
+        <a href="#">Learn more</a>
+        <section class="hero-section">
+            <blockquote>
+                <em>&quot;Being the worst is being the best when you're
+                talking about EVIL!&quot;</em>
+            </blockquote>
         </section>
     </div>
-    <section class="feature-content">
-        <h2>
-            Big header! Lorem ipsum dolor sit, amet
-            consectetur adipisicing elit.
-        </h2>
-        <div class="deco-circle"></div>
-        <div class="feature-box">
-            <h3>Feature 1</h3>
-            <p>
-                Lorem ipsum dolor, sit amet consectetur
-                adipisicing elit. Nam iste dolores eius
-                maxime repudiandae sit?
-            </p>
+    <main>
+        <section class="feature">
+            <h2>Heading 2</h2>
+        <div class="feature-card">
+            <span class="elipse"></span>
+            <h3>Heading 3</h3>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Vitae
+            vero adipisci in suscipit ea sequi dicta? Molestiae, consectetur
+            esse debitis a vero dignissimos quo temporibus. Corrupti ipsum
+            facere ut asperiores!</p>
         </div>
-        <div class="deco-circle"></div>
-        <div class="feature-box">
-            <h3>Feature 2</h3>
-            <p>
-                Lorem ipsum dolor, sit amet consectetur
-                adipisicing elit. Nam iste dolores eius
-                maxime repudiandae sit?
-            </p>
-        </div>
-        <div class="deco-circle"></div>
-        <div class="feature-box">
-            <h3>Feature 3</h3>
-            <p>
-                Lorem ipsum dolor, sit amet consectetur
-                adipisicing elit. Nam iste dolores eius
-                maxime repudiandae sit?
-            </p>
-        </div>
-    </section>
-    <section class="helpme">
-        <div>
-            <img src="#">
-        </div>
-        <div>
-            <h2 class="eyebrow">Lorem ipsum dolor sit amet.</h2>
-            <h3>Lorem ipsum dolor sit amet consectetur,
-                adipisicing elit. Minima, sed?</h3>
-            <p>
-                I honestly prefer designing for desktop first.
-                I hope I don't need to rewrite my ENTIRE FREAKING
-                CODE because of this. I'd honestly kill myself :&#41
-            </p>
-            <button class="button" href="#">Button</button>
-        </div>
-    </section>
-    <section class="center">
-        <div>
-            <h2>Lorem Ipsum is Best Suited to Keeping Templates</h2>
-        </div>
-        <div class="feature-box">
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Temporibus vero illo ex, illum corrupti fugiat pariatur
-                eveniet laborum, enim et ducimus adipisci, voluptate
-                ullam soluta dolor ad dicta dolorem! Porro!
-            </p>
-        </div>
-        <div class="feature-box">
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Temporibus vero illo ex, illum corrupti fugiat pariatur
-                eveniet laborum, enim et ducimus adipisci, voluptate
-                ullam soluta dolor ad dicta dolorem! Porro!
-            </p>
-        </div>
-        <div class="feature-box">
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Temporibus vero illo ex, illum corrupti fugiat pariatur
-                eveniet laborum, enim et ducimus adipisci, voluptate
-                ullam soluta dolor ad dicta dolorem! Porro!
-            </p>
-        </div>
-    </section>
+        </section>
+        <section class="container">
+            <img src="https://picsum.photos/536/354"
+            alt="picsum placeholder image">
+            <div>
+                <h2 class="eyebrow">Lorem Ipsum</h2>
+                <h3 class="meta">Heading 3</h3>
+                <p>
+                    Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                    Porro facilis incidunt laborum quibusdam cumque, aperiam
+                    excepturi esse suscipit ex saepe.
+                </p>
+                <button class="button" href="#">Button</button>
+            </div>
+        </section>
+        <section class="template dark-container">
+            <h2>Lorem ipsum is best suited to keeping templates</h2>
+            <div class="row-layout">
+                <div class="feature-card">
+                <p>
+                    Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                    Porro facilis incidunt laborum quibusdam cumque, aperiam
+                    excepturi esse suscipit ex saepe.
+                </p>
+            </div>
+            <div class="feature-card">
+                <p>
+                    Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                    Porro facilis incidunt laborum quibusdam cumque, aperiam
+                    excepturi esse suscipit ex saepe.
+                </p>
+            </div>
+            <div class="feature-card">
+                <p>
+                    Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                    Porro facilis incidunt laborum quibusdam cumque, aperiam
+                    excepturi esse suscipit ex saepe.
+                </p>
+            </div>
+            </div>
+        </section>
+    </main>
+    <footer></footer>
     </div>
 </body>
 </html>
