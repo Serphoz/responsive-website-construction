@@ -77,14 +77,25 @@
             max-width: 1200px;
             margin: 0 auto;
         }
-        .hero-container,
-        .container {
-            background-color: var(--grey);
+        .container,
+        .dark-container {
+            display: flex;
+            flex-direction: column;
             padding: 1rem;
         }
+        .container {
+            background-color: var(--maroon);
+        }
         .dark-container {
-            background-color: var(--charcoal);
+            background-color: var(--crimson-dark);
+        }
+        .hero-container {
+            background-image: url("images/bannerimg.jpg");
+            background-color: rgba(8, 0, 0, 0.65);
+            background-blend-mode: multiply;
+            background-size: cover;
             padding: 1rem;
+            color: var(--light)
         }
         .hero-section {
             background-color: var(--black-transluscent);
@@ -94,7 +105,7 @@
             border-radius: 35px;
         }
         .feature {
-            background-color: var(--charcoal);
+            background-color: var(--maroon-dark);
             padding: 1rem;
             display: flex;
             flex-direction: column;
@@ -113,14 +124,20 @@
             padding: 1rem;
             flex-direction: column;
         }
+        .template {
+            align-items: center;
+        }
+        body {
+            color: var(--light);
+        }
         img {
             max-width: 100%;
             height: auto;
             margin: 0 auto;
         }
         button {
-            background-color: var(--charcoal);
-            color: var(--light);
+            background-color: var(--light);
+            color: var(--red);
             padding: .7rem;
             width: 150px;
             border: none;
@@ -229,7 +246,8 @@
                 <button class="button" href="#">Button</button>
             </div>
         </section>
-        <section class="template dark-container">
+        <section>
+            <div class="dark-container template">
             <h2>Lorem ipsum is best suited to keeping templates</h2>
             <div class="row-layout">
                 <div class="feature-card">
@@ -252,6 +270,7 @@
                     Porro facilis incidunt laborum quibusdam cumque, aperiam
                     excepturi esse suscipit ex saepe.
                 </p>
+            </div>
             </div>
             </div>
         </section>
