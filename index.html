@@ -4,171 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Title</title>
+    <link rel="stylesheet" href="/style.css">
+    <!-- ===========
+     FONTS
+     ============ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            /* colors */
-            --black: #080000;
-            --black-transluscent: rgba(8, 0, 0, 0.75);
-            --crimson-dark: #200B0B;
-            --crimson: #2F0000;
-            --maroon-dark: #490000;
-            --maroon: #650000;
-            --red: #f80d0d;
-            --light: #f3efed;
-            --grey: #c4bfbf;
-            --charcoal: #575656;
-        }
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            margin: 0;
-            padding: 0;
-        }
-        .sticky {
-            position: sticky;
-            top: 0;
-        }
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: var(--black);
-            color: var(--light);
-        }
-        .brand-title {
-            font-size: 1.5rem;
-            margin: .5rem;
-        }
-        .navbar-links ul {
-            margin: 0;
-            padding: 0;
-            display: flex;
-        }
-        .navbar-links li {
-            list-style: none;
-        }
-        .navbar-links li a {
-            text-decoration: none;
-            color: var(--light);
-            padding: 1rem;
-            display: block;
-        }
-        .navbar-links li:hover {
-            background-color: var(--maroon-dark);
-        }
-        .toggle-button {
-            position: absolute;
-            top: .75rem;
-            right: 1rem;
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 31px;
-            height: 21px;
-        }
-        .toggle-button .bar {
-            height: 3px;
-            width: 100%;
-            background-color: var(--light);
-            border-radius: 10px;
-        }
-        #wrapper {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .hero-container,
-        .container {
-            background-color: var(--grey);
-            padding: 1rem;
-        }
-        .dark-container {
-            background-color: var(--charcoal);
-            padding: 1rem;
-        }
-        .hero-section {
-            background-color: var(--black-transluscent);
-            padding: 1rem;
-            color: var(--light);
-            margin-top: .7rem;
-            border-radius: 35px;
-        }
-        .feature {
-            background-color: var(--charcoal);
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .feature-card {
-            max-width: 350px;
-            text-align: center;
-
-        }
-        .eyebrow {
-            font-size: 15px;
-        }
-        .row-layout {
-            display: flex;
-            padding: 1rem;
-            flex-direction: column;
-        }
-        img {
-            max-width: 100%;
-            height: auto;
-            margin: 0 auto;
-        }
-        button {
-            background-color: var(--charcoal);
-            color: var(--light);
-            padding: .7rem;
-            width: 150px;
-            border: none;
-            border-radius: 15px;
-        }
-        button:hover {
-            cursor: pointer;
-        }
-
-        /* =====================
-            MEDIA QUERIES
-        ===================== */
-
-        @media (max-width: 600px) {
-            .toggle-button {
-                display: flex;
-            }
-            .navbar-links {
-                display: none;
-                width: 100%;
-            }
-            .navbar {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .navbar-links ul {
-                width: 100%;
-                flex-direction: column;
-            }
-            .navbar-links li {
-                text-align: center;
-            }
-            .navbar-links li a {
-                padding: .5rem 1rem;
-            }
-            .navbar-links.active {
-                display: flex;
-            }
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap');
     </style>
-    <script>
-        const toggleButton = document.getElementsByClassName('toggle-button')[0]
-        const navbarLinks = document.getElementsByClassName('navbar-links')[0]
-
-        toggleButton.addEventListener('click', () => {
-        navbarLinks.classList.toggle('active')
-        })
-    </script>
 </head>
 <body>
     <div id="wrapper">
@@ -189,25 +34,18 @@
         </div>
     </nav>
     </header>
-    <div class="hero-container">
-        <h1>Heading 1</h1>
-        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Vitae
-            vero adipisci in suscipit ea sequi dicta? Molestiae, consectetur
-            esse debitis a vero dignissimos quo temporibus. Corrupti ipsum
-            facere ut asperiores!</p>
-        <a href="#">Learn more</a>
-        <section class="hero-section">
-            <blockquote>
-                <em>&quot;Being the worst is being the best when you're
-                talking about EVIL!&quot;</em>
-            </blockquote>
-        </section>
-    </div>
+    <section class="hero-container">
+        <h1>Welcome to my Evil Site</h1>
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quis placeat voluptate at dicta nihil tempora necessitatibus inventore. Saepe, blanditiis eum.</p>
+        <a class="link" href="#">Learn more</a>
+        <div class="hero-section">
+            <blockquote>BEING THE WORST IS BEING THE BEST WHEN YOURE TALKING ABOUT EVIL!</blockquote>
+        </div>
+</section>
     <main>
         <section class="feature">
             <h2>Heading 2</h2>
         <div class="feature-card">
-            <span class="elipse"></span>
             <h3>Heading 3</h3>
             <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Vitae
             vero adipisci in suscipit ea sequi dicta? Molestiae, consectetur
@@ -229,7 +67,8 @@
                 <button class="button" href="#">Button</button>
             </div>
         </section>
-        <section class="template dark-container">
+        <section>
+            <div class="dark-container template">
             <h2>Lorem ipsum is best suited to keeping templates</h2>
             <div class="row-layout">
                 <div class="feature-card">
@@ -254,9 +93,90 @@
                 </p>
             </div>
             </div>
+            </div>
         </section>
+        <section class="container" id="video-layout">
+            <div>
+                <div style="left: 0;
+                    width: 100%;
+                    height: 0;
+                    position: relative;
+                    padding-bottom: 56.25%;">
+                    <iframe src="https://www.youtube.com/embed/OMOWjUD_0x0?rel=0"
+                        style="top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        position: absolute;
+                        border: 0;"
+                        allowfullscreen scrolling="no"
+                        allow="accelerometer *; 
+                        clipboard-write *; 
+                        encrypted-media *; 
+                        gyroscope *; 
+                        picture-in-picture *; 
+                        web-share *;" 
+                        referrerpolicy="strict-origin">
+                    </iframe>
+                </div>
+            </div>
+            <div>
+                <p>
+                    Western Spaghetti is an apt name for the
+                    horrors these characters witness in this
+                    feature-length film.
+                </p>
+            </div>
+            <div>
+                <h2>Heading 2</h2>
+                <p>some dummy text here</p>
+            </div>
+            <div>
+                <h2>Heading 2</h2>
+                <p>some dummy text here</p>
+            </div>
+        </section>
+        <section class="dark-container">
+            <h2 class="eyebrow">LOREM IPSUM DOLOR</h2>
+            <h3>Headline Lorem Ipsum</h3>
+            <section class="box">
+                <h2>Lorem 1</h2>
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Animi eligendi accusamus obcaecati ratione commodi nam
+                    inventore nemo repellat impedit tempora?
+                </p>
+            </section>
+            <section class="box">
+                <h2>Lorem 2</h2>
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Animi eligendi accusamus obcaecati ratione commodi nam
+                    inventore nemo repellat impedit tempora?
+                </p>
+                <a class="link" href="#video-layout">Watch Video</a>
+            </section>
+            <section class="box">
+                <h2>Lorem 3</h2>
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Animi eligendi accusamus obcaecati ratione commodi nam
+                    inventore nemo repellat impedit tempora?
+                </p>
+            </section>
+        </section>
+        <section class="container">
+            <img src="https://picsum.photos/536/354" alt="picsum photo">
+            <h2>Lorem Call To Action</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+            <button>Button</button>
+        </section>
+        <section class="dark-container" id="gallery"></section>
+        <section class="container"></section>
     </main>
-    <footer></footer>
+    <footer>
+        <p>lol lol lmfao</p>
+    </footer>
     </div>
 </body>
 </html>

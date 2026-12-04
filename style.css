@@ -1,0 +1,267 @@
+:root {
+    /* colors */
+    --black: #080000;
+    --black-transluscent: rgba(8, 0, 0, 0.75);
+    --crimson-dark: #200B0B;
+    --crimson: #2F0000;
+    --maroon-dark: #490000;
+    --maroon: #650000;
+    --red: #f80d0d;
+    --light: #f3efed;
+    --grey: #c4bfbf;
+    --charcoal: #575656;
+    /* fonts */
+    --heading: "UnifrakturCook";
+    --body: "Gentium Book Plus";
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--black);
+    font-family: var(--body);
+}
+h1,
+h2,
+h3 {
+font-family: "UnifrakturCook", cursive;
+  font-weight: 700;
+  font-style: normal;
+}
+h1 {
+    font-size: 3.5rem;
+}
+h2 {
+    font-size: 2.5rem;
+}
+h3 {
+    font-size: 2rem;
+}
+p {
+    line-height: 1.5rem;
+    margin: 1rem 0;
+    font-size: 17px;
+}
+.sticky {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--black);
+    color: var(--light);
+    box-shadow: 0 4px 8px -2px var(--black-transluscent);
+}
+.brand-title {
+    font-size: 1.5rem;
+    margin: .5rem;
+}
+.navbar-links ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+.link {
+    text-decoration: none;
+    color: var(--light);
+    margin: 1rem 0;
+    padding: .7rem 1rem;
+    transition: opacity 1s ease-in-out;
+    -moz-transition: opacity 1s ease-in-out;
+    -webkit-transition: opacity 1s ease-in-out;
+}
+.link:hover {
+    background-color: var(--maroon-dark);
+    text-decoration: underline;
+    width: 8rem;
+    border-radius: 15px;
+    transition: opacity .55s ease-in-out;
+    -moz-transition: opacity .55s ease-in-out;
+    -webkit-transition: opacity .55s ease-in-out;
+}
+.navbar-links li {
+    list-style: none;
+}
+.navbar-links li a {
+    text-decoration: none;
+    color: var(--light);
+    padding: 1rem;
+    display: block;
+}
+.navbar-links li:hover {
+    background-color: var(--maroon-dark);
+}
+.toggle-button {
+    position: absolute;
+    top: .75rem;
+    right: 1rem;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 31px;
+    height: 21px;
+}
+.toggle-button .bar {
+    height: 3px;
+    width: 100%;
+    background-color: var(--light);
+    border-radius: 10px;
+}
+#wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.container,
+.dark-container {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+}
+.container {
+    background-color: var(--maroon);
+}
+.dark-container {
+    background-color: var(--crimson-dark);
+}
+.hero-container {
+    background-image: url("images/bannerimg.jpg");
+    background-color: rgba(8, 0, 0, 0.82);
+    background-blend-mode: multiply;
+    background-size: cover;
+    padding: 1rem;
+    color: var(--light);
+}
+.hero-container p {
+    margin-bottom: 1rem;
+}
+.hero-section {
+    background-color: rgba(101, 0, 0, 0.25);
+    color: var(--light);
+    border: 2px solid var(--maroon);
+    border-radius: 10px;
+    margin-top: 2rem;
+    padding: 1.5rem;
+}
+.feature {
+    background-color: var(--maroon-dark);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.feature-card {
+    max-width: 350px;
+    text-align: center;
+
+}
+.eyebrow {
+    font-size: 15px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.row-layout {
+    display: flex;
+    padding: 1rem;
+    flex-direction: column;
+}
+.template {
+    align-items: center;
+}
+body {
+    color: var(--light);
+}
+img {
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+iframe {
+    top: 0;
+    left: 0;
+    width: 75%;
+    height: 75%;
+    position: absolute;
+    border: 0;
+    border: 2px solid var(--red);
+}
+button {
+    background-color: var(--light);
+    color: var(--red);
+    padding: .7rem;
+    margin: 1rem;
+    width: 150px;
+    border: none;
+    border-radius: 15px;
+    font-size: 17px;
+    font-weight: bold;
+}
+button:hover {
+    cursor: pointer;
+}
+footer {
+    background-color: var(--black);
+    padding: 1rem;
+}
+
+/* =====================
+    MEDIA QUERIES
+===================== */
+/* responsive navbar */
+@media (max-width: 600px) {
+    .toggle-button {
+        display: flex;
+    }
+    .navbar-links {
+        display: none;
+        width: 100%;
+    }
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .navbar-links ul {
+        width: 100%;
+        flex-direction: column;
+    }
+    .navbar-links li {
+        text-align: center;
+    }
+    .navbar-links li a {
+        padding: .5rem 1rem;
+    }
+    .navbar-links.active {
+        display: flex;
+    }
+}
+@media (min-width: 800px) {
+    .hero-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 1rem;
+    }
+    .hero-container p {
+    display: block;
+    align-self: center;
+    width: 250px;
+    }
+    .hero-container h1 {
+        width: 250px;
+    }
+    .hero-container a {
+        display: block;
+        grid-column: span 2;
+    }
+    .hero-section {
+    background-color: rgba(101, 0, 0, 0.25);
+    display: block;
+    grid-column: span 2;
+    margin: 0 auto;
+    color: var(--light);
+    border: 2px solid var(--maroon);
+    border-radius: 10px;
+    }
+}
